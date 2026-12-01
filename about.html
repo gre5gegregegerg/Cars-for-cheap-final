@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Cars Online For Cheap</title>
+<link rel="stylesheet" href="style (1).css">
+<style>
+  /* Page extras: only layout, all colors come from the shared style sheet */
+  .hero { min-height: 45vh; }
+  .content { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; color: var(--text-light); }
+  .content section { margin-bottom: 3rem; }
+  .content h2 { color: var(--primary); text-align: center; font-size: 2rem; margin-bottom: 1rem; }
+  .content p { line-height: 1.6; margin-bottom: .75rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .card { background: var(--primary); color: var(--text); border-radius: 10px; padding: 1rem; }
+  .card h3 { margin: .75rem 0 .25rem; }
+  .img-ph { height: 150px; border-radius: 8px; background: var(--accent); color: var(--text-light); display: grid; place-items: center; font-size: .9rem; }
+  .price { font-weight: bold; }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>About</h1>
+    <p>Learn who we are and what we do</p>
+    <a class="arrow" href="#content" aria-label="Scroll to content">&#8595;</a>
+  </header>
+
+  <main class="content" id="content">
+    <section>
+      <h2>Our Story</h2>
+      <p>We Wanted to sell cheap cars so we did.</p>
+    </section>
+    <section>
+      <h2>Our Mission</h2>
+      <p>We Beleive every person should be able to afford a vehicle. so we do our best to give them one at a price they can afford.</p>
+    </section>
+    <section>
+      <h2>Meet the Team</h2>
+      <div class="cards">
+        <div class="card"><div class="img-ph">Lead Salesmen</div><h3>Bob</h3><p></p></div>
+        <div class="card"><div class="img-ph">Salesmen</div><h3>Carl</h3><p></p></div>
+        <div class="card"><div class="img-ph">Website Admin</div><h3>Steve</h3><p></p></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="menu" id="menu">
+    <h2>Explore</h2>
+    <div class="menu-grid">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Market Place</a>
+      <a href="menu.html">Menu</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <footer>&copy; 2026 Cars Online For Cheap</footer>
+
+</body>
+</html>

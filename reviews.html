@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews | Cars Online For Cheap</title>
+<link rel="stylesheet" href="style (1).css">
+<style>
+  /* Page extras: only layout, all colors come from the shared style sheet */
+  .hero { min-height: 45vh; }
+  .content { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; color: var(--text-light); }
+  .content section { margin-bottom: 3rem; }
+  .content h2 { color: var(--primary); text-align: center; font-size: 2rem; margin-bottom: 1rem; }
+  .content p { line-height: 1.6; margin-bottom: .75rem; }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: start; }
+  form label { display: block; margin: .75rem 0 .25rem; font-weight: bold; }
+  form input, form select, form textarea { width: 100%; padding: .65rem; border: 0; border-radius: 6px; font: inherit; background: var(--primary); color: var(--text); }
+  form button { margin-top: 1rem; padding: .75rem 2rem; border: 0; border-radius: 6px; background: var(--primary); color: var(--text); font-size: 1rem; font-weight: bold; cursor: pointer; }
+  form button:hover { background: var(--accent); color: var(--text-light); }
+
+  .review { background: var(--primary); color: var(--text); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .review .stars { font-size: 1.3rem; letter-spacing: .1em; }
+  .review h3 { margin: .25rem 0; }
+  .review p { margin: .25rem 0 0; }
+  .note { font-size: .85rem; opacity: .8; }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Reviews</h1>
+    <p>See what our customers say and leave your own</p>
+    <a class="arrow" href="#content" aria-label="Scroll to content">&#8595;</a>
+  </header>
+
+  <main class="content" id="content">
+    <section class="two-col">
+      <div>
+        <h2>Customer Reviews</h2>
+        <div id="review-list">
+          <!-- Sample reviews: replace or delete these -->
+          <div class="review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h3>Ryan</h3>
+            <p>Would use it again.</p>
+          </div>
+          <div class="review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <h3>Robert</h3>
+            <p>WOW Amazing!!!!.</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="review-form">
+        <h2>Leave a Review</h2>
+        <label for="rname">Your name</label>
+        <input id="rname" type="text" maxlength="40" placeholder="Your name" required>
+        <label for="rating">Rating</label>
+        <select id="rating" required>
+          <option value="5">5 stars - Excellent</option>
+          <option value="4">4 stars - Good</option>
+          <option value="3">3 stars - Okay</option>
+          <option value="2">2 stars - Poor</option>
+          <option value="1">1 star - Terrible</option>
+        </select>
+        <label for="rtext">Your review</label>
+        <textarea id="rtext" rows="5" maxlength="500" placeholder="Tell us about your experience" required></textarea>
+        <button type="submit">Submit Review</button>
+        <p class="note" style="margin-top:.75rem">Reviews you submit are saved only in your own browser. They are not shared with other visitors.</p>
+      </form>
+    </section>
+  </main>
+
+  <nav class="menu" id="menu">
+    <h2>Explore</h2>
+    <div class="menu-grid">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="marketplace.html">Market Place</a>
+      <a href="menu.html">Menu</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <footer>&copy; 2026 Cars Online For Cheap</footer>
+
+<script>
+  var KEY = "cofc_reviews";
+  var list = document.getElementById("review-list");
+
+  function addReview(r) {
+    var box = document.createElement("div"); box.className = "review";
+    var stars = document.createElement("div"); stars.className = "stars";
+    stars.textContent = "\u2605".repeat(r.rating) + "\u2606".repeat(5 - r.rating);
+    var name = document.createElement("h3"); name.textContent = r.name;
+    var text = document.createElement("p"); text.textContent = r.text;
+    box.append(stars, name, text);
+    list.prepend(box);
+  }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  }
+
+  load().forEach(addReview);
+
+  document.getElementById("review-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = {
+      name: document.getElementById("rname").value.trim(),
+      rating: parseInt(document.getElementById("rating").value, 10),
+      text: document.getElementById("rtext").value.trim()
+    };
+    if (!r.name || !r.text) return;
+    addReview(r);
+    try { var all = load(); all.push(r); localStorage.setItem(KEY, JSON.stringify(all)); } catch (err) {}
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

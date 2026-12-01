@@ -1,0 +1,45 @@
+  /* ===== EDIT YOUR COLORS HERE ===== */
+  :root {
+    --primary:   #A3B7A0;  /* main brand color: menu, buttons */
+    --accent:    #80907E;  /* arrow, hover highlights */
+    --background:#3f483e;  /* page background */
+    --text:      #222821;  /* body text */
+    --text-light:#C7E0c4;  /* text over photo / dark areas */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--background); color: var(--text); }
+
+  /* HERO: full-screen banner photo with title */
+  .hero {
+    position: relative; min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.55)), url("hero.png") center/cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: var(--text-light); padding: 2rem;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); letter-spacing: .05em; }
+  .hero p  { margin-top: .75rem; font-size: clamp(1rem, 2.5vw, 1.4rem); }
+
+  /* ARROW: click to jump to the menu */
+  .arrow {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2px solid var(--text-light); color: var(--text-light);
+    display: grid; place-items: center; text-decoration: none; font-size: 1.8rem;
+    animation: bounce 2s infinite;
+  }
+  .arrow:hover { background: var(--accent); border-color: var(--accent); }
+  @keyframes bounce { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,10px); } }
+
+  /* MENU */
+  .menu { padding: 4rem 1.5rem; max-width: 1000px; margin: 0 auto; text-align: center; }
+  .menu h2 { color: var(--primary); margin-bottom: 2rem; font-size: 2rem; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+  .menu-grid a {
+    display: block; padding: 2rem 1rem; background: var(--primary); color: var(--text-light);
+    text-decoration: none; border-radius: 10px; font-size: 1.2rem; font-weight: bold;
+    transition: transform .2s, background .2s;
+  }
+  .menu-grid a:hover { background: var(--accent); transform: translateY(-4px); }
+
+  footer { text-align: center; padding: 2rem; background: var(--primary); color: var(--text-light); font-size: .9rem; }

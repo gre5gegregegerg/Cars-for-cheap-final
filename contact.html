@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Cars Online For Cheap</title>
+<link rel="stylesheet" href="style (1).css">
+<style>
+  /* Page extras: only layout, all colors come from the shared style sheet */
+  .hero { min-height: 45vh; }
+  .content { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; color: var(--text-light); }
+  .content section { margin-bottom: 3rem; }
+  .content h2 { color: var(--primary); text-align: center; font-size: 2rem; margin-bottom: 1rem; }
+  .content p { line-height: 1.6; margin-bottom: .75rem; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+  .two-col h2 { text-align: left; }
+  form label { display: block; margin: .75rem 0 .25rem; font-weight: bold; }
+  form input, form textarea { width: 100%; padding: .65rem; border: 0; border-radius: 6px; font: inherit; background: var(--primary); color: var(--text); }
+  form button { margin-top: 1rem; padding: .75rem 2rem; border: 0; border-radius: 6px; background: var(--primary); color: var(--text); font-size: 1rem; font-weight: bold; cursor: pointer; }
+  form button:hover { background: var(--accent); color: var(--text-light); }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Contact</h1>
+    <p>We'd love to hear from you</p>
+    <a class="arrow" href="#content" aria-label="Scroll to content">&#8595;</a>
+  </header>
+
+  <main class="content" id="content">
+    <section class="two-col">
+      <div>
+        <h2>Get in Touch</h2>
+        <p><strong>Email:</strong> Carsforcheap@Gmail.com</p>
+        <p><strong>Phone:</strong> (000) 000-0000</p>
+        <p><strong>Address:</strong> 123 Car Street, Macon, Ga</p>
+        <p><strong>Hours:</strong> Mon&ndash;Fri, 9am&ndash;5pm</p>
+      </div>
+      <form action="#" method="post" onsubmit="return false;">
+        <h2>Send a Message</h2>
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="5" placeholder="How can we help?"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="menu" id="menu">
+    <h2>Explore</h2>
+    <div class="menu-grid">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="marketplace.html">Market Place</a>
+      <a href="menu.html">Menu</a>
+    </div>
+  </nav>
+
+  <footer>&copy; 2026 Cars Online For Cheap</footer>
+
+</body>
+</html>
